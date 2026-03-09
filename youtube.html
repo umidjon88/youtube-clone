@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>YouTube.com Clone - Modern</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===================== general.css ===================== */
+    :root {
+      /* Light Mode (Default) */
+      --bg-color: #ffffff;
+      --text-color: #0f0f0f;
+      --header-bg: #ffffff;
+      --search-bg: #ffffff;
+      --search-border: #cccccc;
+      --search-focus-border: #1c62b9;
+      --button-bg: #f8f8f8;
+      --button-hover: #f0f0f0;
+      --voice-bg: #f9f9f9;
+      --icon-filter: invert(0);
+      --chip-bg: rgba(0, 0, 0, 0.05);
+      --chip-active-bg: #0f0f0f;
+      --chip-active-text: #ffffff;
+      --sidebar-hover: rgba(0, 0, 0, 0.05);
+      --video-title: #0f0f0f;
+      --video-meta: #606060;
+      --notification-border: #ffffff;
+      --tooltip-bg: rgba(97, 97, 97, 0.9);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-color: #0f0f0f;
+        --text-color: #ffffff;
+        --header-bg: #0f0f0f;
+        --search-bg: #121212;
+        --search-border: #303030;
+        --search-focus-border: #1c62b9;
+        --button-bg: #222222;
+        --button-hover: #3f3f3f;
+        --voice-bg: #181818;
+        --icon-filter: invert(1);
+        --chip-bg: rgba(255, 255, 255, 0.1);
+        --chip-active-bg: #ffffff;
+        --chip-active-text: #0f0f0f;
+        --sidebar-hover: rgba(255, 255, 255, 0.1);
+        --video-title: #f1f1f1;
+        --video-meta: #aaaaaa;
+        --notification-border: #0f0f0f;
+      }
+    }
+
+    p {
+      margin-top: 0;
+      margin-bottom: 0;
+    }
+
+    body {
+      font-family: "Roboto", "Arial", sans-serif;
+      margin: 0;
+      padding-top: 80px;
+      padding-left: 96px;
+      padding-right: 24px;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      transition: background-color 0.2s, color 0.2s;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===================== header.css ===================== */
+    .header {
+      height: 56px;
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background-color: var(--header-bg);
+      padding: 0 16px;
+      transition: background-color 0.2s;
+    }
+
+    .left-section {
+      display: flex;
+      align-items: center;
+    }
+
+    .hamburger-menu {
+      height: 24px;
+      margin-right: 16px;
+      padding: 8px;
+      border-radius: 50%;
+      cursor: pointer;
+      filter: var(--icon-filter);
+    }
+
+    .hamburger-menu:hover {
+      background-color: var(--sidebar-hover);
+    }
+
+    .youtube-logo {
+      height: 20px;
+      cursor: pointer;
+    }
+
+    .middle-section {
+      flex: 1;
+      margin-left: 70px;
+      margin-right: 40px;
+      max-width: 720px;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-bar {
+      flex: 1;
+      height: 40px;
+      padding: 0 16px;
+      font-size: 16px;
+      background-color: var(--search-bg);
+      border: 1px solid var(--search-border);
+      border-radius: 40px 0 0 40px;
+      color: var(--text-color);
+      width: 0;
+      outline: none;
+    }
+
+    .search-bar:focus {
+      border-color: var(--search-focus-border);
+    }
+
+    .search-button {
+      height: 42px;
+      width: 64px;
+      background-color: var(--button-bg);
+      border: 1px solid var(--search-border);
+      border-left: none;
+      border-radius: 0 40px 40px 0;
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .search-icon {
+      height: 24px;
+      filter: var(--icon-filter);
+    }
+
+    .search-button:hover {
+      background-color: var(--button-hover);
+    }
+
+    .voice-search-button {
+      height: 40px;
+      width: 40px;
+      border-radius: 50%;
+      border: none;
+      background-color: var(--voice-bg);
+      margin-left: 10px;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .voice-search-icon {
+      height: 24px;
+      filter: var(--icon-filter);
+    }
+
+    .voice-search-button:hover {
+      background-color: var(--button-hover);
+    }
+
+    .right-section {
+      width: 156px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .upload-icon,
+    .youtube-apps-icon,
+    .notifications-icon {
+      height: 24px;
+      filter: var(--icon-filter);
+      padding: 8px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .upload-icon:hover,
+    .youtube-apps-icon:hover,
+    .notifications-icon:hover {
+      background-color: var(--sidebar-hover);
+    }
+
+    .notifications-icon-container {
+      position: relative;
+    }
+
+    .notifications-count {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      background-color: #cc0000;
+      color: white;
+      font-size: 10px;
+      padding: 1px 4px;
+      border-radius: 10px;
+      border: 2px solid var(--notification-border);
+    }
+
+    .current-user-picture {
+      height: 32px;
+      width: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .tooltip {
+      position: absolute;
+      background-color: var(--tooltip-bg);
+      color: white;
+      padding: 8px 12px;
+      border-radius: 4px;
+      font-size: 12px;
+      bottom: -45px;
+      opacity: 0;
+      transition: opacity 0.2s;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    [class*="-container"]:hover .tooltip,
+    .search-button:hover .tooltip,
+    .voice-search-button:hover .tooltip {
+      opacity: 1;
+    }
+
+    /* ===================== sidebar.css ===================== */
+    .sidebar {
+      position: fixed;
+      left: 0;
+      bottom: 0;
+      top: 56px;
+      width: 72px;
+      background-color: var(--bg-color);
+      border: none;
+      z-index: 200;
+      padding-top: 4px;
+    }
+
+    .sidebar-link {
+      height: 74px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      cursor: pointer;
+      border-radius: 10px;
+      margin: 0 4px;
+      transition: background-color 0.2s;
+    }
+
+    .sidebar-link:hover {
+      background-color: var(--sidebar-hover);
+    }
+
+    .sidebar-link img {
+      height: 24px;
+      margin-bottom: 6px;
+      filter: var(--icon-filter);
+    }
+
+    .sidebar-link div {
+      font-family: Roboto, Arial;
+      font-size: 10px;
+      color: var(--text-color);
+    }
+
+    @media (min-width: 1200px) {
+      .sidebar {
+        width: 240px;
+        padding-right: 12px;
+      }
+
+      .sidebar-link {
+        flex-direction: row;
+        justify-content: flex-start;
+        height: 40px;
+        padding-left: 12px;
+        margin: 4px 12px;
+        border-radius: 10px;
+      }
+
+      .sidebar-link img {
+        margin-bottom: 0;
+        margin-right: 24px;
+      }
+
+      .sidebar-link div {
+        font-size: 14px;
+      }
+
+      body {
+        padding-left: 252px;
+      }
+    }
+
+    /* ===================== video.css ===================== */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      column-gap: 16px;
+      row-gap: 40px;
+    }
+
+    .video-preview {
+      cursor: pointer;
+    }
+
+    .thumbnail-row {
+      margin-bottom: 12px;
+      position: relative;
+    }
+
+    .planet {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 12px;
+      transition: transform 0.2s, border-radius 0.2s;
+    }
+
+    .video-preview:hover .planet {
+      border-radius: 0;
+    }
+
+    .video-time {
+      background-color: rgba(0, 0, 0, 0.8);
+      color: white;
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      font-family: Roboto, Arial;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 3px 4px;
+      border-radius: 4px;
+    }
+
+    .video-info-grid {
+      display: flex;
+      gap: 12px;
+    }
+
+    .channel-picture {
+      flex-shrink: 0;
+    }
+
+    .profile-picture {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+    }
+
+    .video-info {
+      flex: 1;
+    }
+
+    .video-title {
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 22px;
+      margin-bottom: 4px;
+      color: var(--video-title);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .video-author,
+    .video-stats {
+      font-size: 14px;
+      color: var(--video-meta);
+    }
+
+    .video-author {
+      margin-bottom: 2px;
+    }
+
+    .video-author:hover {
+      color: var(--video-title);
+    }
+
+    /* ===================== Chips styling ===================== */
+    .chips-container {
+      position: fixed;
+      top: 56px;
+      left: 240px;
+      right: 0;
+      height: 56px;
+      background-color: var(--header-bg);
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      gap: 12px;
+      z-index: 90;
+      overflow-x: auto;
+      white-space: nowrap;
+      transition: background-color 0.2s;
+    }
+
+    .chips-container::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      background-color: var(--chip-bg);
+      color: var(--text-color);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .chip:hover {
+      background-color: var(--button-hover);
+    }
+
+    .chip.active {
+      background-color: var(--chip-active-bg);
+      color: var(--chip-active-text);
+    }
+
+    main {
+      padding-top: 56px;
+      /* Offset for chips */
+    }
+
+    @media (max-width: 1200px) {
+      .chips-container {
+        left: 72px;
+      }
+    }
+
+    /* ===================== sidebar.active styling ===================== */
+    .sidebar-link.active {
+      background-color: var(--sidebar-hover);
+    }
+  </style>
+</head>
+
+<body>
+  <header class="header">
+    <div class="left-section">
+      <img class="hamburger-menu" src="hamburger-menu.svg">
+      <img class="youtube-logo" src="youtube-logo.svg">
+    </div>
+    <div class="middle-section">
+      <input class="search-bar" type="text" placeholder="Search">
+      <button class="search-button">
+        <img class="search-icon" src="search.svg">
+        <div class="tooltip">Search</div>
+      </button>
+      <button class="voice-search-button">
+        <img class="voice-search-icon" src="voice-search-icon.svg">
+        <div class="tooltip">Search with your voice</div>
+      </button>
+    </div>
+    <div class="right-section">
+      <div class="upload-icon-container">
+        <img class="upload-icon" src="upload.svg">
+        <div class="tooltip">Create</div>
+      </div>
+      <div class="yt-apps-container">
+        <img class="youtube-apps-icon" src="youtube-apps.svg">
+        <div class="tooltip">YouTube Apps</div>
+      </div>
+      <div class="notifications-icon-container">
+        <img class="notifications-icon" src="notifications.svg">
+        <div class="notifications-count">9+</div>
+        <div class="tooltip">Notifications</div>
+      </div>
+      <img class="current-user-picture" src="chnnel-pictures/my-channel-pic.png">
+    </div>
+  </header>
+
+  <nav class="sidebar">
+    <div class="sidebar-link active">
+      <img src="home.svg">
+      <div>Home</div>
+    </div>
+    <div class="sidebar-link">
+      <img src="explore.svg">
+      <div>Shorts</div>
+    </div>
+    <div class="sidebar-link">
+      <img src="subscriptions.svg">
+      <div>Subscriptions</div>
+    </div>
+    <div class="sidebar-link">
+      <img src="originals.svg">
+      <div>Music</div>
+    </div>
+    <div class="sidebar-link">
+      <img src="youtube-music.svg">
+      <div>You</div>
+    </div>
+    <div class="sidebar-link">
+      <img src="library.svg">
+      <div>History</div>
+    </div>
+  </nav>
+
+  <div class="chips-container">
+    <div class="chip active">All</div>
+    <div class="chip">Music</div>
+    <div class="chip">Gaming</div>
+    <div class="chip">Live</div>
+    <div class="chip">Gadgets</div>
+    <div class="chip">Lo-fi</div>
+    <div class="chip">Programming</div>
+    <div class="chip">Movies</div>
+    <div class="chip">Recently uploaded</div>
+    <div class="chip">Watched</div>
+  </div>
+
+  <main>
+    <section class="video-grid">
+      <!-- 1: Texnoplov Video -->
+      <div class="video-preview">
+        <div class="thumbnail-row">
+          <a href="https://youtu.be/JkLlI8YKP6U"><img class="planet"
+              src="https://i.ytimg.com/vi/JkLlI8YKP6U/hq720.jpg"></a>
+          <div class="video-time">14:48</div>
+        </div>
+        <div class="video-info-grid">
+          <div class="channel-picture"><img class="profile-picture" src="chnnel-pictures/texnoplov.jpg"></div>
+          <div class="video-info">
+            <p class="video-title">QO'ZIQORINLAR DUNYONI BOSHQARADI</p>
+            <p class="video-author">Texnoplov</p>
+            <p class="video-stats">4.4K views &#183; 6 hours ago</p>
+          </div>
+        </div>
+      </div>
+      <!-- 2: History of Simple Things -->
+      <div class="video-preview">
+        <div class="thumbnail-row">
+          <a href="https://youtu.be/UeX3cId0nWI"><img class="planet"
+              src="https://i.ytimg.com/vi/UeX3cId0nWI/hq720.jpg"></a>
+          <div class="video-time">8:12</div>
+        </div>
+        <div class="video-info-grid">
+          <div class="channel-picture"><img class="profile-picture" src="chnnel-pictures/history_simple.jpg">
+          </div>
+          <div class="video-info">
+            <p class="video-title">What Does 'Mayday' Really Mean—and Where Did It Come From? [ID0606]</p>
+            <p class="video-author">History of Simple Things</p>
+            <p class="video-stats">498K views &#183; 6 months ago</p>
+          </div>
+        </div>
+      </div>
+      <!-- 3: carwow -->
+      <div class="video-preview">
+        <div class="thumbnail-row">
+          <a href="https://youtu.be/SZx8lW15PPc"><img class="planet"
+              src="https://i.ytimg.com/vi/SZx8lW15PPc/hq720.jpg"></a>
+          <div class="video-time">15:34</div>
+        </div>
+        <div class="video-info-grid">
+          <div class="channel-picture"><img class="profile-picture" src="chnnel-pictures/carwow.jpg"></div>
+          <div class="video-info">
+            <p class="video-title">Ferrari v Koenigsegg Hypercar Hybrids: DRAG RACE</p>
+            <p class="video-author">carwow</p>
+            <p class="video-stats">528K views &#183; 16 hours ago</p>
+          </div>
+        </div>
+      </div>
+      <!-- 4: Driven+ -->
+      <div class="video-preview">
+        <div class="thumbnail-row">
+          <a href="https://youtu.be/E3rBJcECxGo"><img class="planet"
+              src="https://i.ytimg.com/vi/E3rBJcECxGo/hq720.jpg"></a>
+          <div class="video-time">24:15</div>
+        </div>
+        <div class="video-info-grid">
+          <div class="channel-picture"><img class="profile-picture" src="chnnel-pictures/driven_plus.jpg"></div>
+          <div class="video-info">
+            <p class="video-title">USA vs UK vs Germany vs Japan | Ultimate V8 Track Battle</p>
+            <p class="video-author">Driven+</p>
+            <p class="video-stats">41K views &#183; 1 day ago</p>
+          </div>
+        </div>
+      </div>
+      <!-- 5: NetworkChuck -->
+      <div class="video-preview">
+        <div class="thumbnail-row">
+          <a href="https://youtu.be/v477fvbj3rk"><img class="planet"
+              src="https://i.ytimg.com/vi/v477fvbj3rk/hq720.jpg"></a>
+          <div class="video-time">18:42</div>
+        </div>
+        <div class="video-info-grid">
+          <div class="channel-picture"><img class="profile-picture" src="chnnel-pictures/network_chuck.jpg"></div>
+          <div class="video-info">
+            <p class="video-title">THIS Is Where the Internet Lives</p>
+            <p class="video-author">NetworkChuck</p>
+            <p class="video-stats">1.1M views &#183; 5 months ago</p>
+          </div>
+        </div>
+      </div>
+      <!-- 6: explain dot exe -->
+      <div class="video-preview">
+        <div class="thumbnail-row">
+          <a href="https://youtu.be/pU8Pnkdq-BE"><img class="planet"
+              src="https://i.ytimg.com/vi/pU8Pnkdq-BE/hq720.jpg"></a>
+          <div class="video-time">10:55</div>
+        </div>
+        <div class="video-info-grid">
+          <div class="channel-picture"><img class="profile-picture" src="chnnel-pictures/explain_exe.jpg"></div>
+          <div class="video-info">
+            <p class="video-title">Every GPU Feature Explained As Easily As Possible For Beginners</p>
+            <p class="video-author">explain dot exe</p>
+            <p class="video-stats">157K views &#183; 2 weeks ago</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7 -->
+      <div class="video-preview">
+        <div class="thumbnail-row">
+          <a href="#"><img class="planet" src="thumbnail-1.webp"></a>
+          <div class="video-time">14:20</div>
+        </div>
+        <div class="video-info-grid">
+          <div class="channel-picture"><img class="profile-picture" src="chnnel-pictures/channel-1.jpeg"></div>
+          <div class="video-info">
+            <p class="video-title">Talking Tech and AI with Google CEO Sundar Pichai!</p>
+            <p class="video-author">Marques Brownlee</p>
+            <p class="video-stats">3.4M views &#183; 6 months ago</p>
+          </div>
+        </div>
+      </div>
+      <!-- 8 -->
+      <div class="video-preview">
+        <div class="thumbnail-row">
+          <a href="#"><img class="planet" src="thumbnail-2.webp"></a>
+          <div class="video-time">8:22</div>
+        </div>
+        <div class="video-info-grid">
+          <div class="channel-picture"><img class="profile-picture" src="chnnel-pictures/channel-2.jpeg"></div>
+          <div class="video-info">
+            <p class="video-title">Try Not To Laugh Challenge #9</p>
+            <p class="video-author">Markiplier</p>
+            <p class="video-stats">19M views &#183; 4 years ago</p>
+          </div>
+        </div>
+      </div>
+      <!-- 9 -->
+      <div class="video-preview">
+        <div class="thumbnail-row">
+          <a href="#"><img class="planet" src="thumbnail-3.webp"></a>
+          <div class="video-time">9:13</div>
+        </div>
+        <div class="video-info-grid">
+          <div class="channel-picture"><img class="profile-picture" src="chnnel-pictures/channel-3.jpeg"></div>
+          <div class="video-info">
+            <p class="video-title">Crazy Tik Toks Taken Moments Before DISASTER</p>
+            <p class="video-author">SSSniperWolf</p>
+            <p class="video-stats">12M views &#183; 1 year ago</p>
+          </div>
+        </div>
+      </div>
+      <!-- 10 -->
+      <div class="video-preview">
+        <div class="thumbnail-row">
+          <a href="#"><img class="planet" src="thumbnail-4.webp"></a>
+          <div class="video-time">22:09</div>
+        </div>
+        <div class="video-info-grid">
+          <div class="channel-picture"><img class="profile-picture" src="chnnel-pictures/channel-4.jpeg"></div>
+          <div class="video-info">
+            <p class="video-title">The Simplest Math Problem No One Can Solve</p>
+            <p class="video-author">Veritasium</p>
+            <p class="video-stats">18M views &#183; 4 months ago</p>
+          </div>
+        </div>
+      </div>
+      <!-- 11 -->
+      <div class="video-preview">
+        <div class="thumbnail-row">
+          <a href="#"><img class="planet" src="thumbnail-5.webp"></a>
+          <div class="video-time">11:17</div>
+        </div>
+        <div class="video-info-grid">
+          <div class="channel-picture"><img class="profile-picture" src="chnnel-pictures/channel-5.jpeg"></div>
+          <div class="video-info">
+            <p class="video-title">Kadane's Algorithm to Maximum Sum Subarray Problem</p>
+            <p class="video-author">CS Dojo</p>
+            <p class="video-stats">519K views &#183; 5 years ago</p>
+          </div>
+        </div>
+      </div>
+      <!-- 12 -->
+      <div class="video-preview">
+        <div class="thumbnail-row">
+          <a href="#"><img class="planet" src="thumbnail-6.webp"></a>
+          <div class="video-time">19:59</div>
+        </div>
+        <div class="video-info-grid">
+          <div class="channel-picture"><img class="profile-picture" src="chnnel-pictures/channel-6.jpeg"></div>
+          <div class="video-info">
+            <p class="video-title">Anything You Can Fit In The Circle I'll Pay For</p>
+            <p class="video-author">MrBeast</p>
+            <p class="video-stats">141M views &#183; 1 year ago</p>
+          </div>
+        </div>
+      </div>
+      <!-- 13 -->
+      <div class="video-preview">
+        <div class="thumbnail-row">
+          <a href="#"><img class="planet" src="thumbnail-7.webp"></a>
+          <div class="video-time">10:13</div>
+        </div>
+        <div class="video-info-grid">
+          <div class="channel-picture"><img class="profile-picture" src="chnnel-pictures/channel-7.jpeg"></div>
+          <div class="video-info">
+            <p class="video-title">Why Planes Don't Fly Over Tibet</p>
+            <p class="video-author">RealLifeLore</p>
+            <p class="video-stats">6.6M views &#183; 1 year ago</p>
+          </div>
+        </div>
+      </div>
+      <!-- 14 -->
+      <div class="video-preview">
+        <div class="thumbnail-row">
+          <a href="#"><img class="planet" src="thumbnail-8.webp"></a>
+          <div class="video-time">7:12</div>
+        </div>
+        <div class="video-info-grid">
+          <div class="channel-picture"><img class="profile-picture" src="chnnel-pictures/channel-8.jpeg"></div>
+          <div class="video-info">
+            <p class="video-title">Inside The World's Biggest Passenger Plane</p>
+            <p class="video-author">Tech Vision</p>
+            <p class="video-stats">3.7M views &#183; 10 months ago</p>
+          </div>
+        </div>
+      </div>
+      <!-- 15 -->
+      <div class="video-preview">
+        <div class="thumbnail-row">
+          <a href="#"><img class="planet" src="thumbnail-9.webp"></a>
+          <div class="video-time">13:17</div>
+        </div>
+        <div class="video-info-grid">
+          <div class="channel-picture"><img class="profile-picture" src="chnnel-pictures/channel-9.jpeg"></div>
+          <div class="video-info">
+            <p class="video-title">The SECRET to Super Human STRENGTH</p>
+            <p class="video-author">ThenX</p>
+            <p class="video-stats">20M views &#183; 3 years ago</p>
+          </div>
+        </div>
+      </div>
+      <!-- 16 -->
+      <div class="video-preview">
+        <div class="thumbnail-row">
+          <a href="#"><img class="planet" src="thumbnail-10.webp"></a>
+          <div class="video-time">7:53</div>
+        </div>
+        <div class="video-info-grid">
+          <div class="channel-picture"><img class="profile-picture" src="chnnel-pictures/channel-10.jpeg"></div>
+          <div class="video-info">
+            <p class="video-title">How The Largest Cruise Ship Makes 30,000 Meals</p>
+            <p class="video-author">Business Insider</p>
+            <p class="video-stats">14M views &#183; 1 year ago</p>
+          </div>
+        </div>
+      </div>
+      <!-- 17 -->
+      <div class="video-preview">
+        <div class="thumbnail-row">
+          <a href="#"><img class="planet" src="thumbnail-11.webp"></a>
+          <div class="video-time">4:10</div>
+        </div>
+        <div class="video-info-grid">
+          <div class="channel-picture"><img class="profile-picture" src="chnnel-pictures/channel-11.jpeg"></div>
+          <div class="video-info">
+            <p class="video-title">Dubai's Crazy Underwater Train #OnlyInDubai</p>
+            <p class="video-author">Destination Tips</p>
+            <p class="video-stats">3M views &#183; 1 year ago</p>
+          </div>
+        </div>
+      </div>
+      <!-- 18 -->
+      <div class="video-preview">
+        <div class="thumbnail-row">
+          <a href="#"><img class="planet" src="thumbnail-12.webp"></a>
+          <div class="video-time">4:40</div>
+        </div>
+        <div class="video-info-grid">
+          <div class="channel-picture"><img class="profile-picture" src="chnnel-pictures/channel-12.jpeg"></div>
+          <div class="video-info">
+            <p class="video-title">What would happen if you didn't drink water?</p>
+            <p class="video-author">TED-Ed</p>
+            <p class="video-stats">12M views &#183; 5 years ago</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- NEW TRENDING VIDEOS 2026 -->
+      <!-- 19 -->
+      <div class="video-preview">
+        <div class="thumbnail-row">
+          <a href="#"><img class="planet" src="thumbnail-1.webp"></a>
+          <div class="video-time">12:05</div>
+        </div>
+        <div class="video-info-grid">
+          <div class="channel-picture"><img class="profile-picture" src="chnnel-pictures/channel-6.jpeg"></div>
+          <div class="video-info">
+            <p class="video-title">I Spent 7 Days In A Quantum Computer</p>
+            <p class="video-author">MrBeast</p>
+            <p class="video-stats">85M views &#183; 2 days ago</p>
+          </div>
+        </div>
+      </div>
+      <!-- 20 -->
+      <div class="video-preview">
+        <div class="thumbnail-row">
+          <a href="#"><img class="planet" src="thumbnail-3.webp"></a>
+          <div class="video-time">3:45</div>
+        </div>
+        <div class="video-info-grid">
+          <div class="channel-picture"><img class="profile-picture" src="chnnel-pictures/channel-8.jpeg"></div>
+          <div class="video-info">
+            <p class="video-title">BLACKPINK - 'GO' M/V (Official 2026 Comeback)</p>
+            <p class="video-author">BLACKPINK</p>
+            <p class="video-stats">250M views &#183; 1 week ago</p>
+          </div>
+        </div>
+      </div>
+      <!-- 21 -->
+      <div class="video-preview">
+        <div class="thumbnail-row">
+          <a href="#"><img class="planet" src="thumbnail-5.webp"></a>
+          <div class="video-time">26:12</div>
+        </div>
+        <div class="video-info-grid">
+          <div class="channel-picture"><img class="profile-picture" src="chnnel-pictures/channel-1.jpeg"></div>
+          <div class="video-info">
+            <p class="video-title">The Future of Apple: Apple Glasses Review</p>
+            <p class="video-author">Marques Brownlee</p>
+            <p class="video-stats">5.1M views &#183; 3 days ago</p>
+          </div>
+        </div>
+      </div>
+      <!-- 22 -->
+      <div class="video-preview">
+        <div class="thumbnail-row">
+          <a href="#"><img class="planet" src="thumbnail-7.webp"></a>
+          <div class="video-time">15:00</div>
+        </div>
+        <div class="video-info-grid">
+          <div class="channel-picture"><img class="profile-picture" src="chnnel-pictures/channel-10.jpeg"></div>
+          <div class="video-info">
+            <p class="video-title">Bruno Mars - Risk It All [Official Music Video]</p>
+            <p class="video-author">Bruno Mars</p>
+            <p class="video-stats">42M views &#183; 5 days ago</p>
+          </div>
+        </div>
+      </div>
+      <!-- 23 -->
+      <div class="video-preview">
+        <div class="thumbnail-row">
+          <a href="#"><img class="planet" src="thumbnail-9.webp"></a>
+          <div class="video-time">45:30</div>
+        </div>
+        <div class="video-info-grid">
+          <div class="channel-picture"><img class="profile-picture" src="chnnel-pictures/channel-4.jpeg"></div>
+          <div class="video-info">
+            <p class="video-title">Why AI will replace (and save) Humanity</p>
+            <p class="video-author">Veritasium</p>
+            <p class="video-stats">8.9M views &#183; 2 weeks ago</p>
+          </div>
+        </div>
+      </div>
+      <!-- 24 -->
+      <div class="video-preview">
+        <div class="thumbnail-row">
+          <a href="#"><img class="planet" src="thumbnail-11.webp"></a>
+          <div class="video-time">1:30:15</div>
+        </div>
+        <div class="video-info-grid">
+          <div class="channel-picture"><img class="profile-picture" src="chnnel-pictures/channel-3.jpeg"></div>
+          <div class="video-info">
+            <p class="video-title">Lofi Hip Hop Radio - Beats to relax/study to</p>
+            <p class="video-author">Lofi Girl</p>
+            <p class="video-stats">45K watching &#183; LIVE</p>
+          </div>
+        </div>
+      </div>
+
+
+  </main>
+</body>
+
+</html>
